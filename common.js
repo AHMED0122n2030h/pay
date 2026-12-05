@@ -90,7 +90,14 @@
     };
   }
 
-  function encodeOrder(o) { return b64uEnc(JSON.stringify(o)); }
+  function encodeOrder(o) {
+    // اللينك بياخد بيانات الطلب الأساسية بس (مفيش حالة محلية ولا txid)
+    return b64uEnc(JSON.stringify({
+      v: 1, id: o.id, base: o.base, uniq: o.uniq,
+      created: o.created, expires: o.expires,
+      note: o.note || '', store: o.store || CFG.defaultStore
+    }));
+  }
 
   function decodeOrder(s) {
     try {
