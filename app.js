@@ -193,7 +193,14 @@
   });
 
   /* ---------- بداية ---------- */
+  function reset() {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+    if (timer) { clearInterval(timer); timer = null; }
+    tx = null; checking = false; failures = 0; lastCheck = 0; order = null;
+  }
+
   function start() {
+    reset();
     var hash = location.hash || '';
     var m = /(?:^#|&)o=([A-Za-z0-9_\-]+)/.exec(hash);
     order = m ? CP.decodeOrder(m[1]) : null;
@@ -204,6 +211,8 @@
     timer = setInterval(tick, 1000);
     check(true);
   }
+
+  window.addEventListener('hashchange', function () { start(); });
 
   start();
 })();
