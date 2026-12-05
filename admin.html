@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>لوحة الطلبات</title>
+<style>
+  :root {
+    --bg:#0f172a; --card:#1e293b; --card2:#273549; --text:#f1f5f9; --muted:#94a3b8;
+    --accent:#22c55e; --warn:#f59e0b; --danger:#ef4444; --border:#334155;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text);
+         min-height:100vh; padding:14px; -webkit-text-size-adjust:100%; }
+  .wrap { max-width:960px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:10px 0 16px; gap:8px; flex-wrap:wrap; }
+  header h1 { font-size:18px; }
+  header .net { background:var(--card2); border:1px solid var(--border); padding:5px 11px;
+                border-radius:20px; font-size:12px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; }
+  .card h2 { font-size:15px; margin-bottom:12px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 5px; }
+  input[type=text], input[type=number] { width:100%; padding:11px; border-radius:10px; border:1px solid var(--border);
+         background:var(--card2); color:var(--text); font-size:14px; font-family:inherit; }
+  input:focus { outline:2px solid var(--accent); border-color:transparent; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:130px; }
+  button, .btn { cursor:pointer; border-radius:10px; padding:10px 14px; font-size:13.5px; font-family:inherit;
+           font-weight:600; background:var(--card2); color:var(--text); border:1px solid var(--border);
+           text-decoration:none; display:inline-block; text-align:center; }
+  button:hover { border-color:var(--muted); }
+  .btn-primary { background:#166534; border-color:#22c55e; color:#dcfce7; }
+  .btn-block { display:block; width:100%; margin-top:12px; }
+  .btn-sm { padding:6px 10px; font-size:12px; border-radius:8px; }
+  .muted { color:var(--muted); }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; direction:ltr; text-align:left; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:right; padding:9px 6px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; font-size:11.5px; }
+  .pill { padding:3px 9px; border-radius:20px; font-size:11.5px; font-weight:700; white-space:nowrap; display:inline-block; }
+  .pill.paid { background:rgba(34,197,94,.15); color:#4ade80; }
+  .pill.pending { background:rgba(245,158,11,.15); color:#fbbf24; }
+  .pill.expired { background:rgba(239,68,68,.15); color:#f87171; }
+  .pill.manual { background:rgba(56,189,248,.15); color:#7dd3fc; }
+  .flash { background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.4); color:#86efac;
+           border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:13px; line-height:1.7; }
+  .note { background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.3); color:#bae6fd;
+          border-radius:10px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin-bottom:12px; }
+  .link-out { display:block; font-size:12px; word-break:break-all; background:var(--card2); border:1px solid var(--border);
+              border-radius:10px; padding:10px; margin-top:10px; color:#7dd3fc; text-decoration:none; direction:ltr; text-align:left; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%) translateY(80px); background:#166534;
+           color:#dcfce7; border:1px solid #22c55e; padding:10px 18px; border-radius:24px; font-size:13px;
+           transition:transform .25s; z-index:9; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  .empty { text-align:center; color:var(--muted); font-size:13px; padding:18px 6px; line-height:1.8; }
+  .tablewrap { overflow-x:auto; }
+  .big { font-size:24px; font-weight:800; direction:ltr; text-align:center; font-family:ui-monospace,monospace; }
+  .center { text-align:center; }
+  .hr { height:1px; background:var(--border); margin:14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>لوحة الطلبات</h1>
+    <span class="net" id="hdr">USDT · TRC20</span>
+  </header>
+
+  <div id="newOrderResult"></div>
+
+  <div class="card">
+    <h2>طلب جديد</h2>
+    <div class="row">
+      <div>
+        <label>المبلغ (USDT)</label>
+        <input type="text" id="amount" inputmode="decimal" placeholder="مثال: 25">
+      </div>
+      <div>
+        <label>مهلة الدفع (دقايق)</label>
+        <input type="number" id="window" value="60" min="5" max="1440">
+      </div>
+    </div>
+    <label>اسم العميل أو رقم الطلب (اختياري)</label>
+    <input type="text" id="note" placeholder="مثال: منى - أوردر ١٢٣">
+    <button class="btn-primary btn-block" id="create">إنشاء لينك دفع</button>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h2 style="margin:0">الطلبات</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn-sm" id="checkAll">تحقق من الكل</button>
+        <button class="btn-sm" id="watch">مراقبة تلقائية: مقفولة</button>
+      </div>
+    </div>
+    <div id="watchNote" class="muted" style="font-size:12px;margin-top:8px;line-height:1.7"></div>
+    <div class="hr"></div>
+    <div class="tablewrap"><div id="list"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>لينك طلب قديم</h2>
+    <div class="muted" style="font-size:12.5px;margin-bottom:8px">لو عندك لينك دفع (من جهاز تاني أو من محادثة)، الصقه هنا وهيتضاف للقائمة ويتفحص.</div>
+    <input type="text" id="pasteLink" placeholder="https://.../#o=...">
+    <button class="btn-block" id="addPasted">إضافة وفحص</button>
+  </div>
+
+  <div class="card">
+    <h2>إعدادات</h2>
+    <label>اسم المتجر اللي يظهر للعميل</label>
+    <input type="text" id="store" placeholder="متجرنا">
+    <button class="btn-block" id="saveStore">حفظ</button>
+    <div class="hr"></div>
+    <div class="row">
+      <div><button class="btn-block" id="exportBtn" style="margin-top:0">تصدير نسخة احتياطية</button></div>
+      <div><button class="btn-block" id="importBtn" style="margin-top:0">استيراد</button></div>
+    </div>
+    <input type="file" id="importFile" accept="application/json" style="display:none">
+  </div>
+
+  <div class="card">
+    <h2>إزاي بيشتغل (ومحدوديته)</h2>
+    <div class="note" style="margin:0">
+      الطلب بيتحول للعميل كـ لينك فيه المبلغ المميز بتاعه (زي 25.004321). صفحة الدفع بتقرأ التحويلات
+      الواردة لمحفظة المتجر من شبكة Tron وبتطابق المبلغ بالظبط، فبتأكد لوحدها.<br>
+      التأكيد التلقائي بيحصل وقت ما صفحة العميل أو الصفحة دي مفتوحة. لو مفيش صفحة مفتوحة، الفلوس
+      بتبوصل المحفظة عادي وبتظهر "مدفوع" أول ما تفتح الصفحة دي وتضغط "تحقق من الكل".<br>
+      الطلبات محفوظة في المتصفح ده (مش على سيرفر)، فخد نسخة احتياطية من وقت للتاني.
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">تم</div>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

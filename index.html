@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>دفع USDT</title>
+<style>
+  :root {
+    --bg:#0f172a; --card:#1e293b; --card2:#273549; --text:#f1f5f9; --muted:#94a3b8;
+    --accent:#22c55e; --warn:#f59e0b; --danger:#ef4444; --border:#334155;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text);
+         min-height:100vh; padding:14px; -webkit-text-size-adjust:100%; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:10px 0 16px; gap:8px; }
+  header h1 { font-size:18px; font-weight:700; }
+  header .net { background:var(--card2); border:1px solid var(--border); padding:5px 11px;
+                border-radius:20px; font-size:12px; color:var(--muted); white-space:nowrap; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:12px; }
+  .lbl { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .amount { font-size:40px; font-weight:800; letter-spacing:-1px; direction:ltr; text-align:center;
+            font-family:ui-monospace,SFMono-Regular,Menlo,monospace; line-height:1.1; }
+  .amount small { font-size:15px; font-weight:600; color:var(--muted); letter-spacing:0; }
+  .amount-card { text-align:center; }
+  .warn-box { background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); color:#fcd34d;
+              border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.6; margin-top:14px; text-align:right; }
+  .qr-box { background:#fff; border-radius:12px; padding:10px; width:220px; height:220px; margin:6px auto 14px;
+            display:flex; align-items:center; justify-content:center; }
+  .qr-box img, .qr-box svg { width:100%; height:100%; display:block; }
+  .addr { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; direction:ltr; text-align:center;
+          font-size:13px; word-break:break-all; background:var(--card2); border:1px solid var(--border);
+          border-radius:10px; padding:11px; color:#e2e8f0; }
+  .net-warn { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.6; }
+  .net-warn b { color:#fcd34d; }
+  button, .btn { cursor:pointer; border-radius:10px; padding:11px 16px; font-size:14px; font-family:inherit;
+           font-weight:600; background:var(--card2); color:var(--text); border:1px solid var(--border);
+           text-decoration:none; display:inline-block; text-align:center; }
+  button:hover { border-color:var(--muted); }
+  .btn-block { display:block; width:100%; margin-top:12px; }
+  .btn-primary { background:#166534; border-color:#22c55e; color:#dcfce7; }
+  .muted { color:var(--muted); }
+  .status-card { display:flex; gap:12px; align-items:flex-start; }
+  .dot { width:11px; height:11px; border-radius:50%; flex:0 0 11px; margin-top:6px; background:var(--warn); }
+  .dot.live { animation:pulse 1.4s infinite; }
+  .dot.ok { background:var(--accent); }
+  .dot.bad { background:var(--danger); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+  .status-title { font-size:15px; font-weight:700; margin-bottom:4px; }
+  .status-sub { font-size:12.5px; color:var(--muted); line-height:1.7; }
+  .paid-big { font-size:19px; font-weight:800; color:#4ade80; margin-bottom:6px; }
+  .txid { font-family:ui-monospace,monospace; direction:ltr; font-size:11.5px; word-break:break-all;
+          background:var(--card2); border-radius:8px; padding:8px; margin-top:10px; color:#cbd5e1; }
+  .kv { display:flex; justify-content:space-between; font-size:13px; padding:5px 0; border-bottom:1px dashed #33415555; }
+  .kv:last-child { border:0; }
+  .kv span:first-child { color:var(--muted); }
+  footer { text-align:center; font-size:11.5px; color:#64748b; padding:6px 0 18px; line-height:1.8; }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(80px); background:#166534;
+           color:#dcfce7; border:1px solid #22c55e; padding:10px 18px; border-radius:24px; font-size:13px;
+           transition:transform .25s; z-index:9; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  .link { color:#7dd3fc; text-decoration:none; }
+  .center { text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="storeName">دفع USDT</h1>
+    <span class="net">USDT · TRC20</span>
+  </header>
+  <div id="view"></div>
+  <footer>
+    التحويل بيتم على شبكة Tron مباشرة لمحفظة المتجر.<br>
+    الصفحة دي بتتأكد من الدفع من البلوكشين وقت ما تكون مفتوحة.
+  </footer>
+</div>
+<div class="toast" id="toast">تم النسخ</div>
+<script src="qrcode.min.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
